@@ -1,5 +1,4 @@
-"""Article appliqué, section 4.2 : plusieurs blocs, des groupes connus (rates : régime ; beurres :
-type de produit), R = 4.
+"""Article appliqué, section 4.2 : plusieurs blocs, des groupes connus (rates : régime), R = 4.
 
 Part de l'information de groupe par partie dans l'espace de la CPCA et dans celui de la PLS-DA,
 proximité des parties des deux lectures, analyse discriminante par partie (test par permutation,
@@ -9,7 +8,7 @@ bloc, validation croisée un individu à la fois avec choix des parties."""
 import sys
 import numpy as np
 import CoPRes as cp
-from commun import lire_rates, lire_beurres
+from commun import lire_rates
 
 R = 4
 
@@ -51,12 +50,6 @@ if __name__ == "__main__":
     Brt, regime, _, _ = lire_rates()
     Xr = cp.pretraiter(Brt)
     etude("Rates, régime", Xr, regime, ["M", "C"])
-    b, typ, _, _ = lire_beurres()
-    Xb = cp.pretraiter(b, snv=True)
-    etude("Beurres, type", Xb, typ, ["VIS", "NIR", "MIR"])
     if vc:
         print("\nValidation croisée (chaîne refaite dans chaque pli ; seuils 50 x 100, CoPRes 20 départs)")
         print("Rates : " + repr(cp.validation_croisee(Brt, regime, R, noms=["M", "C"])).replace("\n", "\n  "))
-        # beurres : la SNV ne dépend que de l'individu ; elle est faite avant la validation croisée
-        bs = [(x - x.mean(1, keepdims=True)) / x.std(1, ddof=1, keepdims=True) for x in b]
-        print("Beurres : " + repr(cp.validation_croisee(bs, typ, R, noms=["VIS", "NIR", "MIR"])).replace("\n", "\n  "))

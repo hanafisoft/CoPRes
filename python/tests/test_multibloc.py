@@ -1,6 +1,5 @@
-"""Tests de la couche multibloc : propriétés de la factorisation CoPRes, valeurs de référence
-(partagées avec la version R) et tableau 5 de LODE sur les beurres et margarines."""
-import glob
+"""Tests de la couche multibloc : propriétés de la factorisation CoPRes et valeurs de référence
+(partagées avec la version R)."""
 import numpy as np
 import pytest
 import CoPRes as cp
@@ -87,22 +86,3 @@ def test_sensibilite():
     s = cp.sensibilite(X, TH, R_liste=(3, 4), facteurs=(1.0, 1.5), departs=5)
     assert set(s) == {(3, 1.0), (3, 1.5), (4, 1.0), (4, 1.5)}
 
-
-FICHIERS = {n: glob.glob(f"/mnt/user-data/attachments/*/*-{n}21.csv") for n in ("VIS", "NIR", "MIR")}
-
-
-@pytest.mark.skipif(not all(FICHIERS.values()), reason="spectres des beurres non disponibles")
-def test_tableau5_beurres():
-    def lire(f):
-        L = [l.strip().split(",") for l in open(f)]
-        return np.array([[float(v) for v in r[1:]] for r in L[1:]])
-    Xb = cp.pretraiter([lire(FICHIERS[n][0]) for n in ("VIS", "NIR", "MIR")], snv=True)
-    th = [0.0616, 0.0559, 0.0563]       # seuils du tableau 5 de LODE
-    attendu = {"CPCA": ("({1,2,3}, 1), ({1}, 2), ({3}, 1)", 0.031, 3, 0),
-               "ACOM": ("({1,2,3}, 1), ({1}, 2), (résiduelle, 1)", 0.015, 0, 0)}
-    for m, (motif, ecart, nmel, ndil) in attendu.items():
-        c = cp.copres(Xb, th, R=4, methode=m, departs=50)
-        f = cp.fiche(None, c)
-        assert cp.texte_motif(c.motif) == motif
-        assert c.ecart_relatif == pytest.approx(ecart, abs=0.0006)
-        assert int(f.melangee.sum()) == nmel and int(f.diluee.sum()) == ndil

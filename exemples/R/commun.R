@@ -5,16 +5,6 @@ DONNEES <- file.path("..", "donnees")
 chemin <- function(nom) file.path(DONNEES, nom)
 lire <- function(nom, ...) utils::read.csv(chemin(nom), check.names = FALSE, fileEncoding = "UTF-8", stringsAsFactors = FALSE, ...)
 
-lire_beurres <- function() {
-  blocs <- list(); axes <- list()
-  for (n in c("VIS", "NIR", "MIR")) {
-    d <- lire(paste0("beurres_", n, ".csv"))
-    ids <- d[[1]]
-    blocs[[n]] <- as.matrix(d[, -1]); axes[[n]] <- as.numeric(names(d)[-1])
-  }
-  list(blocs = unname(blocs), type = ifelse(substr(ids, 1, 1) == "B", "beurre", "margarine"), ids = ids, axes = axes)
-}
-
 lire_simulees <- function(plan) {
   d <- lire(sprintf("simulees%d.csv", plan))
   lapply(sort(unique(d$bloc)), function(b) t(as.matrix(d[d$bloc == b, -1])))

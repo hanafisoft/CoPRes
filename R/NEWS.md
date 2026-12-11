@@ -1,9 +1,14 @@
 # Nouveautés de CoPRes
 
+## 0.7.1 (11 décembre 2026)
+- Exemples : les spectres des beurres et margarines sont retirés du dépôt (données `beurres_VIS.csv`, `beurres_NIR.csv`, `beurres_MIR.csv`, scripts `lode_06_beurres_mir`, parties beurres de `lode_03`, `lode_07`, `appli_02` et `appli_04`, fonction `lire_beurres`, sorties de référence correspondantes). Ces données ne sont plus utilisées dans l'article LODE ni dans l'article appliqué.
+- Tests : retrait du test du tableau 5 de LODE sur les beurres. Les fonctions du paquet ne changent pas.
+
 ## 0.7.0 (13 novembre 2026)
 - Dossier `exemples` du dépôt : scripts R et Python qui refont les calculs, tableaux et figures de l'article LODE et de l'article appliqué, avec les sorties de référence (`exemples/resultats`). Les données HELIX ne sont pas redistribuées : `R/helix_extraire.R` les extrait des fichiers téléchargés par l'utilisateur.
 - Module de prédiction (groupes d'individus connus et lecture CoPRes) : `information_groupe` (part de l'information de groupe par partie et hors du sous-espace ; contribution propre et portée de chaque bloc), `plsda` (sous-espace des scores d'une PLS-DA, à lire par `copres(X, seuils, U = ...)`), `lda_loo`, `discrimination_parties` (analyse discriminante par partie, test par permutation), `variance_groupe`, `validation_croisee` (chaîne refaite dans chaque pli ; parties choisies par validation croisée interne).
 - Correction : `rang_coude` (R) quand une variance du profil de vraisemblance est nulle (comme numpy.argmax).
+- DOI 10.5281/zenodo.24190295.
 
 ## 0.6.0 (12 novembre 2026)
 - Correction : graph_bilan (R) avec les versions récentes de ggplot2 (étiquettes de légende).

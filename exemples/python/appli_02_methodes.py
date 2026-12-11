@@ -1,7 +1,7 @@
 """Article appliqué, section 3 : comparer trois méthodes (CPCA, ACOM, ACCPS) par leurs lectures CoPRes.
 
 Parties (argument) :
-  reels       tableaux des rates (R = 3 et 4) et des beurres (R = 4) ;
+  reels       tableaux des rates (R = 3 et 4) ;
   deux_blocs  simulation à deux blocs (angle phi, 50 jeux par angle, intensité de t2 dans le bloc 2 :
               0,5 et variante 0,35) ;
   plans       plans 1, 3 et 4 de LODE, R du plan, R - 1 et R + 1, 50 jeux : équivalence des lectures
@@ -12,7 +12,7 @@ import sys
 import math
 import numpy as np
 import CoPRes as cp
-from commun import lire_rates, lire_beurres
+from commun import lire_rates
 from lode_08_jive import gram_schmidt, normales, finir_bloc, jeu_plan, PLANS
 
 METHODES = ("CPCA", "ACOM", "ACCPS")
@@ -73,11 +73,6 @@ def reels():
     print("Rates (M, C)")
     for R in (3, 4):
         tableau_reel(X, th, R, ["M", "C"])
-    b, _, _, _ = lire_beurres()
-    Xb = cp.pretraiter(b, snv=True)
-    thb = cp.seuils_perm(Xb)
-    print("Beurres (V, N, I)")
-    tableau_reel(Xb, thb, 4, ["V", "N", "I"])
 
 
 # ----------------------------------------------------------------------------- deux blocs

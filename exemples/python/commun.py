@@ -15,18 +15,6 @@ def lire_csv(nom, sep=","):
     return lignes[0], lignes[1:]
 
 
-def lire_beurres():
-    """Trois blocs (VIS, NIR, MIR) de 21 produits ; type (beurre, margarine) ; axes spectraux."""
-    blocs, axes = [], []
-    for n in ("VIS", "NIR", "MIR"):
-        tete, lignes = lire_csv(f"beurres_{n}.csv")
-        ids = [l[0] for l in lignes]
-        blocs.append(np.array([[float(v) for v in l[1:]] for l in lignes]))
-        axes.append(np.array([float(v) for v in tete[1:]]))
-    typ = np.array(["beurre" if i[0] == "B" else "margarine" for i in ids])
-    return blocs, typ, ids, axes
-
-
 def lire_simulees(plan):
     """Blocs des données simulées 1, 3 ou 4 de LODE (individus en lignes)."""
     tete, lignes = lire_csv(f"simulees{plan}.csv")

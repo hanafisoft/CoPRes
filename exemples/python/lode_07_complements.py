@@ -1,10 +1,10 @@
 """LODE, chiffres du texte des sections 6.1 et 7.3 : exemple du mélange (simulées 1), accord des
-départs, sous-espaces de l'étiquetage des beurres (tableau 6), et stabilité comparée de LODE et de
+départs, et stabilité comparée de LODE et de
 la lecture directe de la base CPC sur les notes d'élèves (100 rééchantillonnages)."""
 import numpy as np
 import CoPRes as cp
 from CoPRes.alea import ParkMiller
-from commun import lire_simulees, lire_beurres
+from commun import lire_simulees
 
 # --- simulées 1 : composante u1 de la CPCA
 X = cp.pretraiter(lire_simulees(1))
@@ -31,24 +31,12 @@ def accord(X, R, methode, nb=200):
     return hit[0], hit[1:].mean(), pU >= best - 1e-9 * max(1, best), 100 * ref.ecart_relatif
 
 for nom, X, R, kw in [("Simulées 1", lire_simulees(1), 5, {}), ("Simulées 3", lire_simulees(3), 7, {}),
-                      ("Simulées 4", lire_simulees(4), 6, {}), ("Beurres", lire_beurres()[0], 4, dict(snv=True))]:
+                      ("Simulées 4", lire_simulees(4), 6, {})]:
     Xp = cp.pretraiter(X, **kw)
     for m in ("CPCA", "ACOM"):
         conc, hasard, base, ecart = accord(Xp, R, m)
         print(f"{nom:11s} {m:5s} : concentrée au meilleur {conc} ; départs au hasard au meilleur {100 * hasard:.1f} % ;"
               f" départ de la base de la méthode au meilleur {base} ; écart {ecart:.2f} %")
-
-# --- tableau 6 : sous-espaces de l'étiquetage des beurres (CPCA, R = 4)
-Xb = cp.pretraiter(lire_beurres()[0], snv=True)
-thb = cp.seuils_perm(Xb)
-cb = cp.copres(Xb, thb, R=4, methode="CPCA", departs=100)
-A = cb.lode.matrices
-print("\nBeurres, seuils", np.round(thb, 3))
-for L, idx in cb.parties().items():
-    VL = cb.lode.base[:, idx]
-    bornes = [np.linalg.eigvalsh(VL.T @ a @ VL)[[0, -1]] for a in A]
-    print(f"  {cp.nom_etiquette(L, ['VIS', 'NIR', 'MIR']):16s} dim {len(idx)} : " +
-          ", ".join(f"{lo:.3f} à {hi:.3f}" for lo, hi in bornes))
 
 # --- notes : LODE contre lecture directe de la base CPC sur 100 rééchantillonnages
 Xn, g, _ = cp.lire_notes(1)

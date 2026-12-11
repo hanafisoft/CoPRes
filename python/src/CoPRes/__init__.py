@@ -9,7 +9,7 @@ from .lode import (saliences, etiquettes, motif, texte_motif, nom_etiquette, cri
                    critere_etiquetage, marge, est_etiquetage, borne_kf, ideal, concentration,
                    base_concentree, taro, b2bl, lode, ResultatLODE)
 
-__version__ = "0.7.0"
+__version__ = "0.7.1"
 from .multibloc import (pretraiter, seuils_perm, cpca, acom, accps, METHODES, lecture_directe,
                         copres, fiche, proximite, equivalence, sensibilite, LectureDirecte, FactorisationCoPRes, Fiche)
 from .multigroupe import (lire_notes, pretraiter_groupes, seuils_groupes, copres_groupes, cpc,

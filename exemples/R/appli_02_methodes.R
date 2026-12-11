@@ -46,8 +46,6 @@ tableau_reel <- function(X, th, R, noms, departs = 200) {
 if ("reels" %in% PARTIES) {
   d <- lire_rates(); X <- pretraiter(d$blocs); th <- seuils_perm(X)
   cat("Rates (M, C)\n"); for (R in 3:4) tableau_reel(X, th, R, c("M", "C"))
-  b <- lire_beurres(); Xb <- pretraiter(b$blocs, snv = TRUE); thb <- seuils_perm(Xb)
-  cat("Beurres (V, N, I)\n"); tableau_reel(Xb, thb, 4, c("V", "N", "I"))
 }
 
 if ("contre" %in% PARTIES) {

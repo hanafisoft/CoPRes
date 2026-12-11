@@ -1,5 +1,4 @@
-# Article appliqué, section 4.2 : plusieurs blocs, des groupes connus (rates : régime ; beurres :
-# type), R = 4. Même calcul que python/appli_04_prediction.py.
+# Article appliqué, section 4.2 : plusieurs blocs, des groupes connus (rates : régime), R = 4. Même calcul que python/appli_04_prediction.py.
 # Usage (depuis exemples/R) : VC <- TRUE ; source("appli_04_prediction.R")
 # (VC <- FALSE pour sauter la validation croisée, la partie la plus longue)
 source("commun.R")
@@ -32,11 +31,7 @@ etude <- function(nom, X, groupes, noms, B = 200) {
 
 d <- lire_rates(); Xr <- pretraiter(d$blocs)
 etude("Rates, régime", Xr, d$regime, c("M", "C"))
-b <- lire_beurres(); Xb <- pretraiter(b$blocs, snv = TRUE)
-etude("Beurres, type", Xb, b$type, c("VIS", "NIR", "MIR"))
 if (VC) {
   cat("\nValidation croisée (chaîne refaite dans chaque pli)\n")
   print(validation_croisee(d$blocs, d$regime, R, noms = c("M", "C")))
-  bs <- lapply(b$blocs, function(x) { x <- sweep(x, 1, rowMeans(x)); sweep(x, 1, apply(x, 1, sd), "/") })
-  print(validation_croisee(bs, b$type, R, noms = c("VIS", "NIR", "MIR")))
 }

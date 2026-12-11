@@ -1,10 +1,8 @@
 # LODE, section 6.1, tableau 5 : CPCA et ACOM, mélange, dilution, étiquettes différentes, motif,
-# écart à la borne, proximité des sous-espaces. Données simulées 1, 3, 4 et beurres.
+# écart à la borne, proximité des sous-espaces. Données simulées 1, 3, 4 et vins.
 source("commun.R")
-b <- lire_beurres()
 jeux <- list(list("Simulées 1", pretraiter(lire_simulees(1)), 5, NULL), list("Simulées 3", pretraiter(lire_simulees(3)), 7, NULL),
-             list("Simulées 4", pretraiter(lire_simulees(4)), 6, NULL), list("Vins", pretraiter(lire_vins()$blocs), 3, NULL),
-             list("Beurres", pretraiter(b$blocs, snv = TRUE), 4, c("V", "N", "M")))
+             list("Simulées 4", pretraiter(lire_simulees(4)), 6, NULL), list("Vins", pretraiter(lire_vins()$blocs), 3, NULL))
 for (j in jeux) {
   X <- j[[2]]; R <- j[[3]]; th <- seuils_perm(X)
   cops <- lapply(c(CPCA = "CPCA", ACOM = "ACOM"), function(m) copres(X, th, R = R, methode = m, departs = 100))
